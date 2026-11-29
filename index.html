@@ -1,0 +1,338 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project H — A Little Unexpected Surprise</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500&display=swap');
+
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#080911;--gold:#e5c58b;--white:#f4f0e8;--muted:#a4a1b4;--pink:#dba6c9}
+body{background:var(--bg);color:var(--white);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 20% 20%,#30203d55,transparent 50%),radial-gradient(ellipse at 80% 70%,#171d3955,transparent 60%);z-index:-1}
+section{padding:90px 22px;max-width:850px;margin:auto}
+.center{text-align:center}
+.small{font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--gold)}
+h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:400}
+h1{font-size:clamp(48px,12vw,85px);line-height:1.05}
+h2{font-size:clamp(36px,8vw,55px);margin:20px 0}
+p{line-height:1.9;color:var(--muted);font-size:16px}
+.gold{color:var(--gold)}
+button{border:1px solid #b99a6c;background:#ffffff08;color:var(--white);padding:14px 24px;border-radius:30px;font-family:inherit;cursor:pointer;transition:.3s;margin:7px}
+button:hover{background:#e5c58b22;transform:translateY(-2px)}
+.hidden{display:none!important}
+.fade{animation:fade .8s ease}
+@keyframes fade{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes twinkle{0%,100%{opacity:.3}50%{opacity:1}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes rotate{to{transform:rotate(360deg)}}
+.star{position:fixed;width:2px;height:2px;border-radius:50%;background:white;animation:twinkle 3s infinite;pointer-events:none;z-index:-1}
+.card{border:1px solid #ffffff18;background:#ffffff05;border-radius:20px;padding:28px;margin:18px 0}
+.hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px 20px}
+.hero p{max-width:500px;margin:22px auto}
+.pill{display:inline-block;border:1px solid #ffffff25;border-radius:50px;padding:10px 18px;color:var(--gold);font-size:12px;letter-spacing:2px;margin:22px 0}
+.section-line{width:55px;height:1px;background:var(--gold);margin:25px auto}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.flip{min-height:150px;perspective:1000px;cursor:pointer}
+.flip-inner{position:relative;height:100%;min-height:150px;transition:transform .6s;transform-style:preserve-3d}
+.flip.active .flip-inner{transform:rotateY(180deg)}
+.front,.back{position:absolute;inset:0;backface-visibility:hidden;border:1px solid #ffffff20;border-radius:18px;display:flex;align-items:center;justify-content:center;padding:20px;text-align:center;background:#ffffff06}
+.back{transform:rotateY(180deg);color:var(--gold);font-family:'Cormorant Garamond',serif;font-size:22px}
+.front{color:var(--muted)}
+.star-game{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:25px auto;max-width:400px}
+.star-btn{font-size:32px;border:1px solid #ffffff15;border-radius:15px;padding:20px;background:#ffffff04}
+.star-btn:hover{transform:scale(1.08)}
+.timeline{border-left:1px solid #b99a6c55;padding-left:24px;margin:35px 10px}
+.timeline-item{position:relative;margin:35px 0}
+.timeline-item:before{content:"";width:9px;height:9px;background:var(--gold);position:absolute;left:-29px;top:8px;border-radius:50%}
+.timeline-item h3{font-size:28px;color:var(--gold);margin-bottom:10px}
+.clock{width:190px;height:190px;border:1px solid #b99a6c66;border-radius:50%;margin:30px auto;display:flex;align-items:center;justify-content:center;position:relative}
+.clock:before{content:"";position:absolute;inset:9px;border:1px dashed #ffffff18;border-radius:50%;animation:rotate 30s linear infinite}
+.clock-text{font-family:'Cormorant Garamond',serif;font-size:44px;color:var(--gold)}
+.gift{font-size:90px;cursor:pointer;animation:float 3s infinite}
+.letter{font-family:'Cormorant Garamond',serif;font-size:22px;line-height:1.9;color:#ded7e8;white-space:pre-line}
+footer{padding:50px 20px;text-align:center;color:#77758a;font-size:12px}
+#musicBtn{position:fixed;right:15px;bottom:15px;z-index:10;background:#141420;border-color:#ffffff30}
+@media(max-width:480px){section{padding:70px 20px}.grid{grid-template-columns:1fr 1fr}.card{padding:22px}.letter{font-size:20px}}
+</style>
+</head>
+<body>
+
+<div id="stars"></div>
+<button id="musicBtn" onclick="toggleMusic()">♫ Music: Off</button>
+
+<section class="hero" id="intro">
+<div class="small">A little project · A little mystery</div>
+<div class="pill">PROJECT H</div>
+<h1>Hey,<br><span class="gold">Hitasha.</span></h1>
+<p>This is definitely not an ordinary birthday message.<br>And no... you can't skip directly to the ending.</p>
+<button onclick="go('game')">Enter the little universe →</button>
+</section>
+
+<section id="game" class="hidden center fade">
+<div class="small">Level 01 · The beginning</div>
+<h2>Find the <span class="gold">hidden star.</span></h2>
+<p>There is one star hiding somewhere. Tap the right one to unlock the next chapter.</p>
+<div class="star-game" id="starGrid"></div>
+<p id="gameMsg"></p>
+</section>
+
+<section id="fun" class="hidden center fade">
+<div class="small">Level 02 · Random things</div>
+<h2>A few <span class="gold">random things.</span></h2>
+<p>Because a birthday surprise shouldn't be serious all the time.</p>
+<div class="card">
+<h3 class="gold">The random mood machine</h3>
+<p id="randomText">Press the button. Let's see what the universe says.</p>
+<button onclick="randomMood()">Randomize my mood</button>
+</div>
+<div class="small">Tap any card to flip it</div>
+<div class="grid" id="cards"></div>
+<div class="card">
+<h3 class="gold">The birthday wish machine</h3>
+<p id="wishText">A wish is waiting to be generated.</p>
+<button onclick="makeWish()">Generate a wish ✦</button>
+</div>
+<button onclick="go('story')">Okay, something a little more personal →</button>
+</section>
+
+<section id="story" class="hidden fade">
+<div class="center">
+<div class="small">Level 03 · Somewhere in the past</div>
+<h2>Somewhere between<br><span class="gold">then and now.</span></h2>
+</div>
+<div class="timeline">
+<div class="timeline-item">
+<h3>Chapter I — Pali</h3>
+<p>Back in third class, there was a girl. At that age, neither the meaning of love nor the meaning of time was understood. Some memories simply stayed, even when life moved in another direction.</p>
+</div>
+<div class="timeline-item">
+<h3>Chapter II — Jaipur</h3>
+<p>Then came a move, new surroundings, different schools and an unfinished childhood memory. There were attempts to return, hopes of seeing a familiar face, but life didn't quite follow that little plan.</p>
+</div>
+<div class="timeline-item">
+<h3>Chapter III — Life happened</h3>
+<p>Growing up brought its own difficult chapters, changes and losses. Childhood became distant, and years passed without knowing how things might ever reconnect.</p>
+</div>
+<div class="timeline-item">
+<h3>Chapter IV — A familiar name</h3>
+<p>Years later, a familiar name found its way back into the story. And somewhere along the way, Harshita became a bridge to a connection that had once seemed impossible. For that, a little gratitude will always remain.</p>
+</div>
+<div class="timeline-item">
+<h3>Chapter V — Three months</h3>
+<p>Then came the anticipation of a birthday. Days passed, and somehow a simple date became something to look forward to. Not because a perfect moment was promised, but because the opportunity to make someone smile felt meaningful.</p>
+</div>
+</div>
+<button class="center" onclick="go('midnight')">The midnight chapter →</button>
+</section>
+
+<section id="midnight" class="hidden center fade">
+<div class="small">Level 04 · A moment in time</div>
+<h2>11:30 PM</h2>
+<p>Thirty minutes left. A little excitement, a little nervousness, and a countdown that felt much longer than it actually was.</p>
+<div class="clock"><div class="clock-text" id="clockText">11:30</div></div>
+<button onclick="startClock()">Let the clock move ✦</button>
+<p id="clockMessage"></p>
+<button onclick="go('care')">Continue →</button>
+</section>
+
+<section id="care" class="hidden center fade">
+<div class="small">Level 05 · A wish beyond today</div>
+<h2>For the days <span class="gold">ahead.</span></h2>
+<div class="card">
+<p>May life give you reasons to smile that you never have to search for. May your efforts find their reward, your quiet days bring peace, and your dreams slowly become something real.</p>
+<div class="section-line"></div>
+<p>May you find people who understand you, moments that make you grateful, and the courage to keep choosing what makes your life meaningful.</p>
+</div>
+<button onclick="go('gift')">There's one more thing →</button>
+</section>
+
+<section id="gift" class="hidden center fade">
+<div class="small">Level 06 · A little surprise</div>
+<h2>A tiny <span class="gold">gift.</span></h2>
+<p>It isn't wrapped in paper. But it has a little effort behind it.</p>
+<div class="gift" onclick="openGift()">🎁</div>
+<p id="giftMessage">Tap the gift to open it.</p>
+<button onclick="go('letter')">Read the letter →</button>
+</section>
+
+<section id="letter" class="hidden fade">
+<div class="center">
+<div class="small">Level 07 · From the heart</div>
+<h2>A few honest <span class="gold">words.</span></h2>
+</div>
+<div class="card letter">
+Hitasha,
+
+I don't really know how to put everything into words, but I wanted to make something different for your birthday.
+
+Some memories are strange. They stay quietly in a corner of life, and years later, when something brings them back, you realise they were never quite forgotten.
+
+I know that life, feelings and expectations don't always align. And I respect that. This isn't meant to change your mind, create an expectation or make you feel responsible for anything.
+
+I simply wanted to make you smile, even if just for a few moments.
+
+Thank you for being a part of a story that, in its own unexpected way, brought a little happiness into my life.
+
+I hope this birthday becomes the beginning of a genuinely beautiful year for you.
+
+Happy Birthday.
+
+— Harshul
+</div>
+<button onclick="go('end')" style="display:block;margin:25px auto">The final page →</button>
+</section>
+
+<section id="end" class="hidden center fade">
+<div class="small">The last chapter · Not an ending</div>
+<h2>Some stories don't need<br>a <span class="gold">perfect ending.</span></h2>
+<p>Sometimes, making something with sincerity is enough. The rest belongs to life.</p>
+<div class="section-line"></div>
+<p>If you ever feel like sharing your honest thoughts about this little surprise, I'd be happy to hear them. No pressure, though.</p>
+<div class="card">
+<button onclick="feedback('That was actually cute ✦')">That was actually cute ✦</button>
+<button onclick="feedback('That was unexpected!')">That was unexpected!</button>
+<p id="feedbackText"></p>
+</div>
+<p style="margin-top:40px;color:var(--gold);font-family:'Cormorant Garamond',serif;font-size:25px">Happy Birthday, Hitasha.</p>
+<p style="margin-top:12px">Made with a little effort and a lot of thought.</p>
+</section>
+
+<footer>PROJECT H · A LITTLE UNEXPECTED SURPRISE</footer>
+
+<script>
+const sections=['intro','game','fun','story','midnight','care','gift','letter','end'];
+function go(id){
+sections.forEach(s=>document.getElementById(s).classList.add('hidden'));
+let el=document.getElementById(id);
+el.classList.remove('hidden');
+el.classList.add('fade');
+window.scrollTo({top:0,behavior:'smooth'});
+if(id==='game')buildStars();
+if(id==='fun')buildCards();
+}
+function buildStars(){
+let grid=document.getElementById('starGrid');
+if(grid.dataset.built)return;
+grid.dataset.built='1';
+let win=Math.floor(Math.random()*9);
+for(let i=0;i<9;i++){
+let b=document.createElement('button');
+b.className='star-btn';
+b.innerHTML='✦';
+b.onclick=()=>{
+if(i===win){
+document.getElementById('gameMsg').textContent='You found it! The universe approves. ✦';
+setTimeout(()=>go('fun'),1200);
+}else{
+b.innerHTML='☆';
+document.getElementById('gameMsg').textContent='Not this one. Try another!';
+b.disabled=true;
+}
+};
+grid.appendChild(b);
+}
+}
+const moods=[
+"Official notice: you are allowed to eat cake without doing absolutely anything productive.",
+"Today's forecast: 100% chance of birthday cake.",
+"Achievement unlocked: survived another year of plot twists.",
+"Reminder: even the universe takes breaks. So should you.",
+"Somewhere, a cat is probably having a better birthday. Fix that by having cake."
+];
+function randomMood(){
+document.getElementById('randomText').textContent=moods[Math.floor(Math.random()*moods.length)];
+}
+const cardData=[
+["01","You deserve peaceful days."],
+["02","Your efforts matter, even when nobody notices."],
+["03","Keep a little room for unexpected happiness."],
+["04","Not every day has to be productive."],
+["05","Your dreams deserve patience."],
+["06","Small moments can become big memories."],
+["07","May this year be kinder to you."],
+["08","Never underestimate the power of a fresh start."]
+];
+function buildCards(){
+let grid=document.getElementById('cards');
+if(grid.dataset.built)return;
+grid.dataset.built='1';
+cardData.forEach(x=>{
+let d=document.createElement('div');
+d.className='flip';
+d.innerHTML=`<div class="flip-inner"><div class="front">Card ${x[0]}<br>Tap to reveal</div><div class="back">${x[1]}</div></div>`;
+d.onclick=()=>d.classList.toggle('active');
+grid.appendChild(d);
+});
+}
+const wishes=[
+"May your hard work meet the opportunities you have been waiting for.",
+"May you laugh more, worry less, and discover things that make you happy.",
+"May this year surprise you in the best possible ways.",
+"May the things you quietly wish for find their way into your life.",
+"May every new chapter bring a little more peace and a lot more joy."
+];
+function makeWish(){
+document.getElementById('wishText').textContent=wishes[Math.floor(Math.random()*wishes.length)];
+}
+let clockRunning=false;
+function startClock(){
+if(clockRunning)return;
+clockRunning=true;
+let n=0;
+let times=['11:30','11:35','11:40','11:45','11:50','11:55','12:00'];
+let interval=setInterval(()=>{
+document.getElementById('clockText').textContent=times[n];
+n++;
+if(n>=times.length){
+clearInterval(interval);
+document.getElementById('clockMessage').textContent='And just like that... midnight. Happy Birthday!';
+clockRunning=false;
+}
+},650);
+}
+function openGift(){
+document.getElementById('giftMessage').innerHTML='✨ A wish for a year filled with little joys, unexpected opportunities and beautiful memories. ✨';
+}
+function feedback(t){
+document.getElementById('feedbackText').textContent='Thank you for exploring this little project. '+t;
+}
+let audioCtx,osc,gain,musicOn=false;
+function toggleMusic(){
+if(!musicOn){
+try{
+audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+gain=audioCtx.createGain();
+gain.gain.value=0.035;
+gain.connect(audioCtx.destination);
+osc=audioCtx.createOscillator();
+osc.type='sine';
+osc.frequency.value=220;
+osc.connect(gain);
+osc.start();
+musicOn=true;
+document.getElementById('musicBtn').textContent='♫ Music: On';
+}catch(e){document.getElementById('musicBtn').textContent='♫ Audio unavailable'}
+}else{
+if(osc)osc.stop();
+if(audioCtx)audioCtx.close();
+musicOn=false;
+document.getElementById('musicBtn').textContent='♫ Music: Off';
+}
+}
+for(let i=0;i<90;i++){
+let s=document.createElement('div');
+s.className='star';
+s.style.left=Math.random()*100+'%';
+s.style.top=Math.random()*100+'%';
+s.style.animationDelay=Math.random()*4+'s';
+s.style.opacity=Math.random();
+document.getElementById('stars').appendChild(s);
+}
+</script>
+</body>
+  </html>
+
+  
